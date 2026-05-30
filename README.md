@@ -14,3 +14,10 @@ Key Skills Demonstrated
 * Handling Missing and Null Values
 * Text Standardization and Formatting
 * Logic Validation and Duplicate Removal
+
+RAW DATA 
+<img width="1364" height="679" alt="image" src="https://github.com/user-attachments/assets/cc11ee92-4bb8-40bc-821c-a48b88576165" />
+
+CLEANED DATA
+<img width="1365" height="677" alt="image" src="https://github.com/user-attachments/assets/66c9340c-a0ac-49cb-8b67-d1ffeff7abf3" />
+
