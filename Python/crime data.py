@@ -3,15 +3,15 @@ import numpy as np
 
 print("Starting the data cleaning protocol...")
 
-# 1. LOAD THE DATA
+# 01. LOAD THE DATA
 df = pd.read_csv(r"C:\Users\ELCOT\Downloads\crime_incidents_messy.csv")
 
-# 2. THE PRO DUPLICATE SWEEP
+# 02. THE PRO DUPLICATE SWEEP
 initial_rows = len(df)
 df = df.drop_duplicates(subset=['Incident_Id'], keep='first')
 print(f"Dropped {initial_rows - len(df)} duplicate records.")
 
-# 3. STANDARDIZE CATEGORICAL COLUMNS & HANDLE BLANKS
+# 03. STANDARDIZE CATEGORICAL COLUMNS & HANDLE BLANKS
 weapon_replacements = {
     'firearm': 'Firearm', 'Gun': 'Firearm', 'Pistol': 'Firearm', 'Rifle': 'Firearm', 
     'KNIFE': 'Knife', 'hands': 'Unarmed', 'Hands/Feet': 'Unarmed', 
@@ -50,7 +50,7 @@ ro_map = {
 df['Reported_Online'] = df['Reported_Online'].astype(str).map(ro_map).fillna('Unknown')
 
 
-# 4. MATH & LOGIC CORRECTIONS
+# 04. MATH & LOGIC CORRECTIONS
 
 df['Num_Arrests'] = pd.to_numeric(df['Num_Arrests'], errors='coerce').abs()
 
@@ -69,7 +69,7 @@ df['Property_Loss_Usd'] = pd.to_numeric(df['Property_Loss_Usd'], errors='coerce'
 print("Cleaning Demographics and Identifiers...")
 
 
-# 4. THE AGES 
+# 05. THE AGES 
 
 for col in ['Victim_Age', 'Suspect_Age']:
     df[col] = pd.to_numeric(df[col], errors='coerce')
@@ -79,7 +79,7 @@ for col in ['Victim_Age', 'Suspect_Age']:
     df.loc[df[col] > 110, col] = np.nan
 
 
-# 5. THE GENDERS (Categorical / Text Rule)
+# 06. THE GENDERS (Categorical / Text Rule)
 
 gender_map = {
     'M': 'Male', 'm': 'Male', 'male': 'Male', 'MALE': 'Male', 'Male': 'Male',
@@ -91,7 +91,7 @@ for col in ['Victim_Gender', 'Suspect_Gender']:
     df[col] = df[col].map(gender_map).fillna('Unknown')
 
 
-# 6. THE PHONE NUMBERS 
+# 07. THE PHONE NUMBERS 
 df['Victim_Phone'] = df['Victim_Phone'].astype(str)
 df['Victim_Phone'] = df['Victim_Phone'].str.replace(r'\D', '', regex=True)
 df['Victim_Phone'] = df['Victim_Phone'].replace({'nan': np.nan, '': np.nan})
@@ -105,7 +105,7 @@ df['Victim_Phone'] = df['Victim_Phone'].replace('nan', np.nan)
 print("Ages bounded, races standardized, and phone numbers perfectly formatted!")
 
 
-# 8. THE RACES 
+# 08. THE RACES 
 
 df['Suspect_Race'] = df['Suspect_Race'].astype(str).str.title()
 df['Suspect_Race'] = df['Suspect_Race'].replace({'Nan': 'Unknown', '': 'Unknown'}).fillna('Unknown')
